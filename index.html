@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827">
+<meta name="description" content="Rational Buy — better purchase decisions, together.">
+<title>Rational Buy</title>
+<style>
+:root{
+ --bg:#f7f8fa;--surface:#fff;--surface2:#fbfcfe;--text:#171a1f;--muted:#737b88;
+ --line:#e9ebef;--blue:#111827;--accent:#2563eb;--green:#15803d;--yellow:#b45309;--red:#b91c1c;
+ --shadow:0 10px 35px rgba(15,23,42,.055);--radius:18px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.65 -apple-system,BlinkMacSystemFont,"Inter","SF Pro Display","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.005em}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh}
+.top{height:68px;background:rgba(255,255,255,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:10}
+.brand{font-size:18px;font-weight:800;letter-spacing:-.025em}
+.user{display:flex;gap:10px;align-items:center;color:#4b5563}
+.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#f1f3f6;font-size:17px}
+.shell{max-width:1180px;margin:auto;display:grid;grid-template-columns:190px 1fr}
+.side{padding:27px 10px}
+.nav{display:block;padding:10px 12px;border-radius:10px;color:#7a8290;margin-bottom:4px;border:0;background:transparent;width:100%;text-align:left;transition:.18s}
+.nav:hover{background:#eef2f7;color:#202631}.nav.active{background:#111827;color:#fff;font-weight:700}
+.main{padding:42px 30px 90px}
+.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:25px}
+.heading h1{font-size:31px;line-height:1.15;margin:0;letter-spacing:-.035em}
+.muted{color:var(--muted)}
+.btn{border:1px solid #dfe3e8;background:#fff;color:#2f3742;border-radius:10px;padding:9px 14px;font-weight:650;transition:.18s}
+.btn:hover{border-color:#cbd1d9;transform:translateY(-1px)}
+.btn.primary{background:#111827;border-color:#111827;color:#fff}
+.btn.primary:hover{background:#252b35}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:17px}
+.card,.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.stat{padding:17px 18px}
+.stat .value{font-size:24px;font-weight:850;letter-spacing:-.025em;margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{padding:18px}
+.request{display:grid;grid-template-columns:86px 1fr;gap:14px}
+.thumb{width:86px;height:86px;border-radius:13px;background:#f1f3f6;display:grid;place-items:center;object-fit:cover;font-size:27px}
+.price{font-size:19px;font-weight:850;letter-spacing:-.02em}
+.badge{display:inline-block;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:800;margin-left:5px;vertical-align:2px}
+.pending{background:#eef2ff;color:#4338ca}.approved{background:#ecfdf3;color:#166534}.watch{background:#fff8e7;color:#92400e}.rejected{background:#fff0f0;color:#991b1b}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.form{max-width:730px}
+.field{margin:14px 0}.field label{display:block;font-weight:700;margin-bottom:6px}
+.field input,.field textarea,.field select{width:100%;padding:10px 11px;border:1px solid #dfe3e8;border-radius:10px;background:#fff;outline:none;transition:.15s}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#9aa3af;box-shadow:0 0 0 3px #f1f3f6}
+.field textarea{min-height:95px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.upload{border:1px dashed #cfd5dd;border-radius:13px;padding:18px;text-align:center;background:#fcfdff}
+.preview{max-width:220px;max-height:180px;border-radius:12px;margin-top:10px}
+.detail{display:grid;grid-template-columns:180px 1fr;gap:22px}
+.detail .bigimg{width:180px;height:180px;object-fit:cover;border-radius:16px;background:#f1f3f6;display:grid;place-items:center;font-size:52px}
+.share{background:#f7f9fc;border:1px solid #e8ebf0;border-radius:12px;padding:11px;margin-top:15px;word-break:break-all}
+.decision{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.decision button{border:0;border-radius:10px;padding:12px;font-weight:800}
+.approve{background:#ecfdf3;color:#166534}.wbtn{background:#fff8e7;color:#92400e}.reject{background:#fff0f0;color:#991b1b}
+.member{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:10px;padding:6px 9px;margin:4px;background:#fff}
+.empty{text-align:center;padding:42px;color:var(--muted);border:1px dashed #d8dde5;border-radius:15px;background:#fff}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.36);backdrop-filter:blur(5px);display:grid;place-items:center;padding:20px;z-index:30}
+.modalbox{background:#fff;border-radius:18px;padding:23px;width:min(520px,100%);box-shadow:0 25px 70px rgba(0,0,0,.18)}
+.toast{position:fixed;right:18px;bottom:18px;background:#111827;color:#fff;padding:10px 14px;border-radius:10px;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}.loginbox{width:min(440px,100%);background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:var(--shadow)}
+@media(max-width:820px){
+ .shell{display:block}.side{display:flex;position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-top:1px solid var(--line);z-index:20;padding:5px}
+ .nav{text-align:center;margin:0;padding:8px 4px}.main{padding:30px 16px 85px}.top{padding:0 17px}
+ .stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.detail{grid-template-columns:1fr}.detail .bigimg{width:100%;height:220px}.two{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body><div id="root"></div>
+<script>
+const KEY="rb_web_v1";
+const state=JSON.parse(localStorage.getItem(KEY)||"null")||{
+ user:{name:"QY",avatar:"🙂"},
+ requests:[
+  {id:"RB-1001",title:"降噪耳机",price:299,image:"",reason:"学习、通勤和在嘈杂环境中专注时使用。",alternative:"基础款约 $129",urgency:"一般",status:"pending",group:"家庭审批组",decisions:[]},
+  {id:"RB-1002",title:"机械键盘",price:189,image:"",reason:"现在的键盘使用体验不太好，希望改善学习和打字体验。",alternative:"二手或入门款约 $79",urgency:"不着急",status:"rejected",group:"家庭审批组",decisions:[{name:"Alex",avatar:"👨🏻‍💻",decision:"reject",reason:"有更便宜的替代品，可以先观望。"}]}
+ ],
+ groups:[{id:"G1",name:"家庭审批组",members:[{name:"QY",avatar:"🙂"},{name:"Alex",avatar:"👨🏻‍💻"},{name:"Mom",avatar:"👩🏻"}]}]
+};
+let page="home", selected=null, toastTimer=null;
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function money(n){return "$"+Number(n).toFixed(2)}
+function badge(s){let m={pending:["审批中","pending"],approved:["已通过","approved"],watch:["观望","watch"],rejected:["已驳回","rejected"]}[s];return `<span class="badge ${m[1]}">${m[0]}</span>`}
+function nav(){return `<aside class="side">
+<button class="nav ${page==='home'?'active':''}" onclick="go('home')">🏠 我的购物</button>
+<button class="nav ${page==='approvals'?'active':''}" onclick="go('approvals')">🔔 待我审批 <b id="navCount"></b></button>
+<button class="nav ${page==='groups'?'active':''}" onclick="go('groups')">👥 审批群</button>
+<button class="nav ${page==='new'?'active':''}" onclick="go('new')">＋ 发起申请</button>
+</aside>`}
+function app(){document.getElementById("root").innerHTML=`<div class="app"><header class="top"><div class="brand"><span>Rational Buy</span></div><div class="user"><span>${state.user.name}</span><span class="avatar">${state.user.avatar}</span><button class="btn" onclick="editUser()">个人资料</button></div></header><div class="shell">${nav()}<main class="main" id="main"></main></div></div>`;render()}
+function go(p){page=p;selected=null;app()}
+function render(){const el=document.getElementById("main");if(page==="home")el.innerHTML=home();if(page==="new")el.innerHTML=newPage();if(page==="approvals")el.innerHTML=approvals();if(page==="groups")el.innerHTML=groups();if(page==="detail")el.innerHTML=detail(selected);const n=state.requests.filter(x=>x.status==="pending").length;const c=document.getElementById("navCount");if(c)c.textContent=n?`(${n})`:""}
+function home(){let xs=state.requests,saved=xs.filter(x=>x.status==="rejected").reduce((a,x)=>a+Number(x.price),0);return `<div class="heading"><div><h1>我的购物</h1><div class="muted">Make better purchase decisions, together.</div></div><button class="btn primary" onclick="go('new')">＋ 发起购物申请</button></div><div class="stats"><div class="stat"><div class="muted">发起申请</div><div class="value">${xs.length}</div></div><div class="stat"><div class="muted">通过</div><div class="value">${xs.filter(x=>x.status==='approved').length}</div></div><div class="stat"><div class="muted">驳回</div><div class="value">${xs.filter(x=>x.status==='rejected').length}</div></div><div class="stat"><div class="muted">避免支出</div><div class="value">${money(saved)}</div></div></div><div class="grid">${xs.map(x=>card(x)).join("")||`<div class="empty">还没有购物申请。<br><br><button class="btn primary" onclick="go('new')">创建第一条申请</button></div>`}</div>`}
+function card(x){return `<div class="card request"><div>${x.image?`<img class="thumb" src="${x.image}">`:`<div class="thumb">🛍️</div>`}</div><div><h3 style="margin-top:0">${x.title}${badge(x.status)}</h3><div class="price">${money(x.price)}</div><p>${x.reason}</p><div class="muted">审批：${x.decisions.length} 人 · ${x.group||"未加入群"}</div><div class="actions"><button class="btn" onclick="openDetail('${x.id}')">查看详情</button><button class="btn" onclick="share('${x.id}')">分享</button></div></div></div>`}
+function newPage(){return `<div class="heading"><div><h1>发起购物申请</h1><div class="muted">Explain the need. Share it. Decide together.</div></div><button class="btn" onclick="go('home')">返回</button></div><form class="card form" onsubmit="createRequest(event)">
+<div class="field"><label>商品图片</label><div class="upload"><input id="img" type="file" accept="image/*" onchange="preview(this)"><div id="previewText" class="muted">点击选择图片</div><img id="previewImg" class="preview" style="display:none"></div></div>
+<div class="field"><label>商品名称 *</label><input name="title" required placeholder="例如：降噪耳机"></div>
+<div class="two"><div class="field"><label>价格 *</label><input name="price" type="number" min="0" step=".01" required placeholder="299"></div><div class="field"><label>紧急程度</label><select name="urgency"><option>不着急</option><option>一般</option><option>比较需要</option><option>急需</option></select></div></div>
+<div class="field"><label>为什么想买？ *</label><textarea name="reason" required placeholder="请说明真实需求，而不只是“我喜欢”。"></textarea></div>
+<div class="field"><label>有没有便宜替代品？</label><input name="alternative" placeholder="例如：二手、旧款、国产替代品……"></div>
+<div class="field"><label>加入审批群</label><select name="group">${state.groups.map(g=>`<option>${g.name}</option>`).join("")}</select></div>
+<div class="field"><label>补充说明</label><textarea name="note" placeholder="可以填写购买期限、预算等。"></textarea></div>
+<button class="btn primary">创建购物审批</button></form>`}
+let imageData="";
+function preview(input){let f=input.files?.[0];if(!f)return;let r=new FileReader();r.onload=()=>{imageData=r.result;document.getElementById("previewImg").src=imageData;document.getElementById("previewImg").style.display="block";document.getElementById("previewText").style.display="none"};r.readAsDataURL(f)}
+function createRequest(e){e.preventDefault();let f=new FormData(e.target);let x={id:"RB-"+Date.now().toString().slice(-7),title:f.get("title"),price:Number(f.get("price")),image:imageData,reason:f.get("reason"),alternative:f.get("alternative"),urgency:f.get("urgency"),note:f.get("note"),status:"pending",group:f.get("group"),decisions:[]};state.requests.unshift(x);save();toast("购物申请已创建");openDetail(x.id)}
+function approvals(){let xs=state.requests.filter(x=>x.status==="pending");return `<div class="heading"><div><h1>待我审批</h1><div class="muted">Review purchase requests shared with you.</div></div></div><div class="stats"><div class="stat"><div class="muted">待审批</div><div class="value">${xs.length}</div></div><div class="stat"><div class="muted">累计审批</div><div class="value">${state.requests.reduce((n,x)=>n+x.decisions.filter(d=>d.name===state.user.name).length,0)}</div></div><div class="stat"><div class="muted">批准</div><div class="value">${state.requests.reduce((n,x)=>n+x.decisions.filter(d=>d.name===state.user.name&&d.decision==='approve').length,0)}</div></div><div class="stat"><div class="muted">驳回</div><div class="value">${state.requests.reduce((n,x)=>n+x.decisions.filter(d=>d.name===state.user.name&&d.decision==='reject').length,0)}</div></div></div><div class="grid">${xs.map(x=>card(x)).join("")||`<div class="empty">🎉 暂时没有待审批的申请。</div>`}</div>`}
+function groups(){return `<div class="heading"><div><h1>审批群</h1><div class="muted">A private space for thoughtful purchase decisions.</div></div><button class="btn primary" onclick="newGroup()">＋ 创建群</button></div><div class="grid">${state.groups.map(g=>`<div class="card"><h2>👥 ${g.name}</h2><p class="muted">${g.members.length} 位成员</p><div>${g.members.map(m=>`<span class="member"><span class="avatar">${m.avatar}</span>${m.name}</span>`).join("")}</div><div class="actions"><button class="btn" onclick="invite('${g.id}')">邀请成员</button></div></div>`).join("")}</div>`}
+function openDetail(id){selected=id;page="detail";app()}
+function detail(id){let x=state.requests.find(x=>x.id===id);if(!x)return `<div class="empty">申请不存在</div>`;let mine=x.decisions.find(d=>d.name===state.user.name);return `<div class="heading"><div><h1>${x.title} ${badge(x.status)}</h1><div class="muted">${x.group||"个人申请"} · 申请编号 ${x.id}</div></div><button class="btn" onclick="go('home')">返回</button></div><div class="card"><div class="detail"><div class="bigimg">${x.image?`<img class="bigimg" src="${x.image}">`:"🛍️"}</div><div><div class="price">${money(x.price)}</div><p><b>购买理由</b><br>${x.reason}</p><p><b>便宜替代品</b><br>${x.alternative||"未填写"}</p><p><b>紧急程度</b><br>${x.urgency}</p><p><b>补充说明</b><br>${x.note||"无"}</p></div></div><div class="share">🔗 分享链接<br><b>${location.origin}${location.pathname}?request=${encodeURIComponent(x.id)}</b><div class="actions"><button class="btn primary" onclick="copyShare('${x.id}')">复制链接</button></div></div></div>
+<h2 style="margin-top:24px">审批</h2>${x.status==="pending"?`<div class="card"><div class="decision"><button class="approve" onclick="decide('${x.id}','approve')">🟢 通过</button><button class="wbtn" onclick="decide('${x.id}','watch')">🟡 观望</button><button class="reject" onclick="decide('${x.id}','reject')">🔴 驳回</button></div><div class="field"><label>决定理由（可选）</label><textarea id="decisionReason" placeholder="告诉发起人为什么这样决定"></textarea></div></div>`:`<div class="card">当前结果：<b>${x.status==='approved'?'已通过':x.status==='rejected'?'已驳回':'观望'}</b></div>`}
+<h2 style="margin-top:24px">审批记录</h2>${x.decisions.map(d=>`<div class="card" style="margin-bottom:10px"><span class="avatar">${d.avatar}</span> <b>${d.name}</b> ${badge(d.decision==='approve'?'approved':d.decision==='reject'?'rejected':'watch')}<p>${d.reason||"未填写理由"}</p></div>`).join("")||`<div class="empty">还没有人审批。</div>`}` }
+function decide(id,decision){let x=state.requests.find(x=>x.id===id);let reason=document.getElementById("decisionReason")?.value||"";let old=x.decisions.find(d=>d.name===state.user.name);if(old){old.decision=decision;old.reason=reason}else x.decisions.push({name:state.user.name,avatar:state.user.avatar,decision,reason});let a=x.decisions.filter(d=>d.decision==="approve").length,r=x.decisions.filter(d=>d.decision==="reject").length,w=x.decisions.filter(d=>d.decision==="watch").length;if(r>=2)x.status="rejected";else if(a>=2)x.status="approved";else if(x.decisions.length>=2&&w===x.decisions.length)x.status="watch";save();toast("审批结果已记录");openDetail(id)}
+function share(id){let url=location.origin+location.pathname+"?request="+id;navigator.clipboard?.writeText(url);toast("分享链接已复制")}
+function copyShare(id){share(id)}
+function editUser(){showModal(`<h2>个人资料</h2><div class="field"><label>昵称</label><input id="uname" value="${state.user.name}"></div><div class="field"><label>头像（Emoji）</label><input id="uavatar" value="${state.user.avatar}"></div><div class="actions"><button class="btn" onclick="closeModal()">取消</button><button class="btn primary" onclick="saveUser()">保存</button></div>`)}
+function saveUser(){state.user.name=document.getElementById("uname").value||"用户";state.user.avatar=document.getElementById("uavatar").value||"🙂";save();closeModal();app()}
+function newGroup(){showModal(`<h2>创建审批群</h2><div class="field"><label>群名称</label><input id="gname" placeholder="例如：家庭购物审批组"></div><div class="actions"><button class="btn" onclick="closeModal()">取消</button><button class="btn primary" onclick="saveGroup()">创建</button></div>`)}
+function saveGroup(){let name=document.getElementById("gname").value||"购物审批群";state.groups.push({id:"G"+Date.now(),name,members:[{...state.user}]});save();closeModal();app();toast("群已创建")}
+function invite(id){showModal(`<h2>邀请成员</h2><p class="muted">真实部署版本可以在这里生成一次性邀请链接或二维码。</p><div class="share">${location.origin}${location.pathname}?group=${id}</div><button class="btn primary" onclick="copyText('${location.origin}${location.pathname}?group=${id}')">复制邀请链接</button>`)}
+function copyText(t){navigator.clipboard?.writeText(t);toast("已复制")}
+function showModal(c){let d=document.createElement("div");d.className="modal";d.id="modal";d.innerHTML=`<div class="modalbox">${c}</div>`;document.body.appendChild(d)}
+function closeModal(){document.getElementById("modal")?.remove()}
+function toast(t){let old=document.querySelector(".toast");old?.remove();let d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);clearTimeout(toastTimer);toastTimer=setTimeout(()=>d.remove(),2200)}
+app();
+const q=new URLSearchParams(location.search).get("request");if(q&&state.requests.some(x=>x.id===q))openDetail(q);
+</script>
+</body></html>
